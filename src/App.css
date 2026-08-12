@@ -52,12 +52,22 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   background:
     radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 34rem),
     radial-gradient(circle at 90% 0%, color-mix(in srgb, var(--accent-warm) 14%, transparent), transparent 28rem),
     linear-gradient(135deg, var(--bg) 0%, var(--bg-soft) 100%);
   color: var(--text);
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -109,6 +119,7 @@ button:disabled {
 }
 
 .brand {
+  flex: 0 0 auto;
   padding: 0.5rem 0.65rem;
   border-radius: 6px;
   font-size: 1rem;
@@ -118,6 +129,7 @@ button:disabled {
 }
 
 .main-nav {
+  min-width: 0;
   display: flex;
   gap: 0.25rem;
   flex-wrap: wrap;
@@ -140,6 +152,7 @@ button:disabled {
 }
 
 .header-actions {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -239,7 +252,7 @@ button:disabled {
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.75fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.75fr);
   gap: 1.5rem;
   overflow: hidden;
   min-height: 440px;
@@ -422,7 +435,7 @@ button:disabled {
 .about-grid,
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 1rem;
 }
 
@@ -554,7 +567,7 @@ button:disabled {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
 }
@@ -663,6 +676,7 @@ button:disabled {
 
 .contact-list a,
 .project-detail a {
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -765,9 +779,40 @@ button:disabled {
 
 .social-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
   margin-top: 1rem;
+}
+
+@media (min-width: 1181px) {
+  .site-header,
+  .page-content {
+    width: min(1180px, calc(100% - 4rem));
+  }
+
+  .hero {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .site-header {
+    gap: 0.65rem;
+  }
+
+  .nav-link {
+    padding-inline: 0.58rem;
+    font-size: 0.88rem;
+  }
+
+  .theme-toggle {
+    min-width: 6.1rem;
+  }
+
+  .cta-button {
+    padding-inline: 0.82rem;
+  }
 }
 
 @media (max-width: 900px) {
@@ -784,22 +829,88 @@ button:disabled {
 
   .hero {
     grid-template-columns: 1fr;
+    min-height: auto;
   }
 
   .hero-panel {
     min-height: auto;
   }
+
+  .hero-panel {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .hero-visual {
+    width: min(86%, 240px);
+    margin: 1rem auto;
+  }
+
+  .hero-panel-content {
+    height: 100%;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {
+  body {
+    background:
+      radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 22rem),
+      linear-gradient(135deg, var(--bg) 0%, var(--bg-soft) 100%);
+  }
+
   .page-content {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding: 0.75rem 1rem 2.5rem;
+  }
+
+  .page-section,
+  .home-page {
+    gap: 1.15rem;
+    padding-top: 0.85rem;
+  }
+
+  .page-content > section {
+    scroll-margin-top: 154px;
+    padding-bottom: 1.6rem;
   }
 
   .site-header {
     width: min(100% - 1rem, 1180px);
     margin-top: 0.5rem;
+    padding: 0.65rem;
+    gap: 0.55rem;
+  }
+
+  .brand {
+    padding-left: 0;
+    font-size: 0.96rem;
+  }
+
+  .main-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 0.2rem 0 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    flex: 0 0 auto;
+    min-height: 2.45rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.64rem;
+    font-size: 0.84rem;
   }
 
   .header-actions {
@@ -809,15 +920,11 @@ button:disabled {
 
   .cta-button {
     flex: 1;
+    min-width: 0;
   }
 
   .theme-toggle {
-    min-width: 6.35rem;
-  }
-
-  .nav-link {
-    padding: 0.52rem 0.58rem;
-    font-size: 0.86rem;
+    min-width: 6.1rem;
   }
 
   .hero {
@@ -825,16 +932,53 @@ button:disabled {
     padding: 1.25rem;
   }
 
+  .hero h1 {
+    font-size: clamp(2rem, 12vw, 3rem);
+  }
+
+  .section-heading h1,
+  .section-heading h2,
+  .page-section h1 {
+    font-size: clamp(1.55rem, 8vw, 2.2rem);
+  }
+
+  .hero-description,
+  .info-card p,
+  .cta-banner p,
+  .page-section p {
+    line-height: 1.65;
+  }
+
+  .hero-actions {
+    gap: 0.65rem;
+  }
+
+  .hero-actions .button {
+    flex: 1 1 11rem;
+  }
+
+  .hero-panel {
+    display: flex;
+  }
+
+  .hero-panel-content {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
   .hero-stats {
     grid-template-columns: 1fr;
   }
 
+  .card-grid,
+  .about-grid,
   .skills-grid {
     grid-template-columns: 1fr;
   }
 
   .list-columns {
     grid-template-columns: 1fr;
+    padding-left: 0;
   }
 
   .experience-header,
@@ -845,5 +989,92 @@ button:disabled {
 
   .experience-period {
     white-space: normal;
+  }
+
+  .info-card,
+  .experience-card,
+  .skill-category,
+  .project-detail,
+  .testimonial-card,
+  .cta-banner {
+    padding: 1rem;
+  }
+
+  .site-footer {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    border-radius: 0;
+    width: 100%;
+    margin-top: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .page-content {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .header-actions {
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .theme-toggle,
+  .cta-button {
+    min-height: 2.55rem;
+    font-size: 0.82rem;
+  }
+
+  .theme-toggle {
+    min-width: 5.75rem;
+  }
+
+  .theme-toggle-track {
+    width: 1.95rem;
+  }
+
+  :root[data-theme='dark'] .theme-toggle-thumb {
+    transform: translateX(0.78rem);
+  }
+
+  .hero {
+    padding: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .button,
+  .cta-banner .button,
+  .contact-page .button {
+    width: 100%;
+  }
+
+  .hero-stats span {
+    min-height: 4.1rem;
+  }
+
+  .tag-list li,
+  .tech-chip {
+    font-size: 0.8rem;
+  }
+
+  .features-list {
+    padding: 0.85rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    padding: 0.78rem;
+  }
+
+  .social-links {
+    gap: 1rem;
   }
 }
